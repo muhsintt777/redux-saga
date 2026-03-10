@@ -1,7 +1,8 @@
-import { useState, useRef, type SubmitEvent } from "react";
+import { useState, useRef, type SubmitEvent, useEffect } from "react";
 import "./App.css";
 import { useAppDispatch, useAppSelector } from "./store";
 import { todoActions } from "./actions/todo-action";
+import { todoService } from "./service";
 
 function App() {
   const dispatch = useAppDispatch();
@@ -22,6 +23,10 @@ function App() {
   function handleDelete(index: number) {
     dispatch(todoActions.remove(index));
   }
+
+  useEffect(() => {
+    todoService.getAllTodo();
+  }, []);
 
   return (
     <div className="todo-app">
