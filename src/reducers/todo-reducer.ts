@@ -1,4 +1,4 @@
-import { CREATE, DELETE } from "../actions/todo-action";
+import { TODO_ACTION_TYPES } from "../actions/todo-action";
 
 interface Todo {
   id: number;
@@ -10,12 +10,12 @@ const initialState: State = { todos: [] };
 
 const todoReducer = (state: State = initialState, action: any): State => {
   switch (action.type) {
-    case CREATE: {
+    case TODO_ACTION_TYPES.CREATE: {
       const id = state.todos.length + 1;
       return { todos: [{ id, text: action.payload.text }, ...state.todos] };
     }
 
-    case DELETE: {
+    case TODO_ACTION_TYPES.DELETE: {
       const id = action.payload.id;
       return { todos: state.todos.filter((todo) => todo.id !== id) };
     }

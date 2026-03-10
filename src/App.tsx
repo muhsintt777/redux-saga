@@ -1,8 +1,12 @@
 import { useState, useRef, type SubmitEvent } from "react";
 import "./App.css";
+import { useAppDispatch, useAppSelector } from "./store";
+import { todoActions } from "./actions/todo-action";
 
 function App() {
-  const [todos, setTodos] = useState<string[]>([]);
+  const dispatch = useAppDispatch();
+  const { todos } = useAppSelector((state) => state.todos);
+
   const [text, setText] = useState("");
   const inputRef = useRef<HTMLInputElement | null>(null);
 
@@ -10,13 +14,13 @@ function App() {
     e?.preventDefault();
     const value = text.trim();
     if (!value) return;
-    setTodos((s) => [value, ...s]);
+    dispatch(todoActions.create(value));
     setText("");
     inputRef.current?.focus();
   }
 
-  function deleteTodo(index: number) {
-    setTodos((s) => s.filter((_, i) => i !== index));
+  function handleDelete(index: number) {
+    dispatch(todoActions.remove(index));
   }
 
   return (
@@ -41,13 +45,13 @@ function App() {
         {todos.length === 0 ? (
           <li className="todo-empty">No todos yet — add one above.</li>
         ) : (
-          todos.map((t, i) => (
-            <li key={i} className="todo-item">
-              <span className="todo-text">{t}</span>
+          todos.map((t) => (
+            <li key={t.id} className="todo-item">
+              <span className="todo-text">{t.text}</span>
               <button
                 type="button"
                 className="todo-delete"
-                onClick={() => deleteTodo(i)}
+                onClick={() => handleDelete(t.id)}
                 aria-label={`Delete ${t}`}
               >
                 Delete
